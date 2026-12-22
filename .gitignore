@@ -5,3 +5,6 @@ programs/best.txt
 programs/max_K*.txt
 programs/faces
 programs/second_enum
+.lake/
+lake-manifest.json
+*.olean

@@ -1,6 +1,6 @@
 # Mirror melons lead in the complete tensor interaction for every odd rank and every edge colouring
 
-**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026: [`paper/main.pdf`](paper/main.pdf). Proved in Lean 4. Not peer reviewed.
 
 Tensor models describe random geometries, and some of them behave like the Sachdev-Ye-Kitaev model without disorder. In the *complete* interaction R+1 copies of a tensor with R indices meet, and every two of them share exactly one
 index: the complete graph K_{R+1} with its edges coloured by the R indices. Which Feynman graphs dominate when each index has a large range N?
@@ -21,6 +21,13 @@ this argument on one page.
 single-trace, among them the standard one for R not prime (first case R = 9). We found no earlier proof. If you know one, please open an issue and it will be credited.
 
 **What it does not say.** It is a statement about each term of perturbation theory, not about the sum of the series. It does not treat separate large N and large D limits, or interactions that are not complete.
+
+## The proof is checked by Lean
+The whole theorem, the bound and the case of equality, is proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms: `QGMel.main` in `lean/QGMelMain.lean`. The colourings are arbitrary and may differ from bubble to bubble.
+The Lean proof is shorter than the one in the paper and does not follow it: it adds up connected sets of bubbles and uses only that a face crosses a cut an even number of times (Section 6 of the paper).
+[The workflow "Lean proof"](https://github.com/arhancanli/quantavane-complete-tensor-melons/actions/workflows/lean.yml) builds everything from the sources on a GitHub machine, searches for gaps, prints the axioms and replays the files through Lean's kernel. To do it yourself (needs
+[elan](https://github.com/leanprover/elan)): `cd lean && lake exe cache get && lake build && lake env lean Statements.lean`. What Lean cannot check is whether the definitions say what they should: see `VGraph`, `Face`, `Connected` in `lean/QGMelDef.lean` and `Elementary`, `Insertion`,
+`MirrorMelon` in `lean/QGMelIns.lean`. Three small graphs are counted directly from the definitions in `lean/QGMelTest.lean`.
 
 ## Programs
 Two independent sets of programs in C and Python (standard library only) are in `programs/`; `programs/README.txt` has the commands and the expected output. Exhaustive counts agree with the theorem, the number of maximal graphs included, for K_4 with up to

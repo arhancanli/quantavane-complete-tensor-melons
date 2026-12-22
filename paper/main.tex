@@ -11,7 +11,7 @@
 \newcommand{\Aut}{\operatorname{Aut}_c}
 \title{Mirror melons lead in the complete tensor interaction\\ for every odd rank and every edge colouring}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, December 2026}
+\date{Preprint, version 2.0, December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -167,6 +167,31 @@ receives at least $4$ of them, so the rest is connected. As in (A), contracting 
 bubbles of $H$. If $H$ is elementary, this is the definition. Otherwise $H=H_1\#E$, where $E$ is elementary, $H_1$ is a mirror melon, and the gluing uses the propagators $e_1$ of $H_1$ and $f_1$ of $E$. Let $f$ be the propagator of $H$ that is used in $G\#H$. If $f$ is a propagator of $H_1$ other than $e_1$, then $G\#H=(G\#H_1)\#E$. If $f$ is a propagator of $E$ other than $f_1$, then $G\#H=(G\#E)\#H_1$. If $f$ is one of the two propagators
 created by gluing $H_1$ and $E$, then in $G\#H$ the propagator $e_1$ of $H_1$ is replaced by $E$ and $G$ in series, so $G\#H=(G\#H_1)\#E$ with $E$ inserted into a new propagator. In each case the induction hypothesis applies.
 \end{proof}
+
+\section{A second proof, checked in Lean}\label{lean}
+Theorem 1, the bound and the case of equality, is formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The statement is \texttt{QGMel.main}; the colourings are arbitrary and may differ from bubble to bubble.
+The formal proof is not the one of Sections \ref{short} to \ref{eq}. It needs no orders and no blocks. Here is its argument for the bound.
+
+Let $n=R+1$. For a set $K$ of bubbles let $f(K)$ be the number of faces that visit only bubbles of $K$, let $|\partial K|$ be the number of legs of $K$ joined to legs outside $K$, and put
+\[\Phi(K)=4f(K)-|K|\,R(R-1)+R\,|\partial K| .\]
+For the set of all bubbles $\Phi=4F-vR(R-1)$, so the bound says $\Phi(\text{all})\le4R$.
+
+\emph{(1) Cuts.} Let $U,C$ be disjoint with $e$ propagators between them. A face inside $U\cup C$ that visits both crosses the cut at least twice, and the $e$ propagators are passed $Re$ times in all. As $|\partial(U\cup C)|=|\partial U|+|\partial C|-2e$, this gives $\Phi(U\cup C)\le\Phi(U)+\Phi(C)$.
+If all $e$ propagators end at one bubble $x\in U$, and $x$ has $b$ legs that lead out of $U\cup C$, then for each of the $eb$ pairs (leg to $C$, leg to the outside) the face through this corner leaves $U\cup C$. So $eb$ passages are lost and $\Phi(U\cup C)\le\Phi(U)+\Phi(C)-2eb$.
+If $e=1$, no face crosses, since a face passes a propagator at most once; then $\Phi(U\cup C)=\Phi(U)+\Phi(C)-2R$.
+
+\emph{(2) One bubble} with $m$ legs that lead to other bubbles: a face inside it uses corners among the other $n-m$ legs, one corner if its length is one, which happens for $\frac{n-m}2$ corners, and at least two otherwise. So $f\le\frac14(n-m)^2$, that is $\Phi(\{x\})\le2R-(n-m)(m-1)$.
+
+\emph{(3) Hanging pieces.} Let $W$ be a set of bubbles, all of whose propagators stay in $W\cup\{x\}$, and suppose that $b\ge1$ legs of $x$ lead out of $W\cup\{x\}$. Then $\Phi(W\cup\{x\})\le2R-(n-b)(b-1)$, if (4) holds for the connected components of $W$. Add the components $C$ one by one. If $d$ propagators join $C$ to $x$, then $d$ is even, as $n|C|$ is, $2\le d\le R$, and by (1) and $\Phi(C)\le2R$ the bound survives because
+\[2R-(n-b-d)(b+d-1)+2R-2db-\bigl[2R-(n-b)(b-1)\bigr]=(d-2)(d-R)\le0 .\]
+
+\emph{(4) Every connected $K$ other than the set of all bubbles has $\Phi(K)\le2R$.} Induction on $|K|$; for one bubble this is (2). Otherwise, among all pairs of a bubble $x\in K$ with a propagator leaving $K$ and a connected set $D\subset K\setminus\{x\}$ choose one with $D$ as large as possible. Then the rest $W$ of $K\setminus\{x\}$ has no propagator to $D$. It has none leaving $K$ either: if $w\in W$ had one, the pair $w$, $D\cup\{x\}$ would be larger.
+So $W$ hangs on $x$. Let $a\ge1$ propagators join $x$ to $D$ and let $b\ge1$ legs of $x$ leave $K$. If $a=1$, then $\Phi(K)=\Phi(W\cup\{x\})+\Phi(D)-2R\le2R$. If $a\ge2$, put $s=a+b\ge3$; by (1) and (3) it is enough that $2R-(n-s)(s-1)\le2ab$, and this holds because $2R-(n-s)(s-1)\le2(s-1)=2ab-2(a-1)(b-1)$.
+
+\emph{(5) All bubbles.} For $v=1$ use (2) with $m=0$: $\Phi\le2R+n\le4R$. For $v\ge2$ take a bubble $x$ and a component $C$ of the rest, joined to $x$ by $d\ge1$ propagators. By (1), (3) and (4) $\Phi(\text{all})\le2R-(n-d)(d-1)+2R\le4R$. \qed
+
+For equality the Lean proof shows that every bubble is joined to a connected rest by all its legs, that each face visits a bubble at most once, and that two bubbles are joined by exactly $R$ propagators if $v\ge3$; such a pair is removed and the argument is repeated.
+The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository named below. The corollaries on the field theory are not formalised.
 
 \section{Remarks}
 \begin{remark}[Two-point function] Let all bubbles carry the same colouring, and let $\Aut$ be the group of permutations of the legs that preserve every colour. In dimension zero, with a factor $\lambda$ for each bubble, the leading two-point function solves
