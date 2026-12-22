@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+programs/facts.txt
+programs/best.txt
+programs/max_K*.txt
+programs/faces
+programs/second_enum

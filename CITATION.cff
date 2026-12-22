@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this proof or the programs, please cite them as below, together with Ferrari, Rivasseau and Valette (arXiv 1709.07366)."
+type: article
+title: "Mirror melons lead in the complete tensor interaction for every odd rank and every edge colouring"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-22
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-complete-tensor-melons"

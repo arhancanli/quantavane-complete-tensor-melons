@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Aut}{\operatorname{Aut}_c}
+\title{Mirror melons lead in the complete tensor interaction\\ for every odd rank and every edge colouring}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+We study the $O(N)^R$ tensor model whose interaction is the complete graph $K_{R+1}$, edges coloured by the $R$ indices, with the scaling of Ferrari, Rivasseau and Valette. They found the leading vacuum graphs for $R$ prime and
+the standard colouring, and left open $R$ not prime. We prove: for every odd $R\ge3$ and every proper edge colouring of $K_{R+1}$ by $R$ colours, maximally single-trace or not, a connected vacuum graph with $v$ interaction bubbles has at most $R+vR(R-1)/4$ faces,
+with equality exactly for the mirror melons. So the large $N$ expansion, all $N$ equal, is bounded term by term, the scaling is optimal, and the mirror melons are the leading graphs. For maximally single-trace colourings
+Klebanov, Pallegar and Popov sketched a proof, and the general statement was expected; the proof for the other colourings, among them the standard one for $R$ not prime (first case $R=9$), is to our knowledge new.
+Two-colour planarity is not used. Two fields of one bubble share exactly one index, so each pair of fields lies on exactly one face. We order the bubbles from a source to a sink and count the highest and lowest points of the faces.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The model.} Tensor models are integrals, or quantum mechanical systems, for a tensor $T_{a_1\dots a_R}$ whose $R$ indices are rotated by $R$ separate groups $O(N)$. Their Feynman graphs describe random geometries, and at large $N$ some of them behave like the
+Sachdev--Ye--Kitaev model without needing disorder \cite{W,KT}. The interaction is a way to contract the indices of several copies of $T$. In the \emph{complete} interaction there are $R+1$ copies and every two of them share exactly one index, so it is drawn as the complete graph
+$K_{R+1}$ whose edges carry the $R$ index positions as colours. For $R=3$ this is the tetrahedron. For larger $R$ there are several inequivalent colourings: six of $K_8$ and $396$ of $K_{10}$ \cite{FRV}.
+
+\textbf{The question.} A connected vacuum graph with $F$ closed index loops (faces) and $v$ interaction bubbles carries a power of $N$ that grows with $F$. Which graphs have the largest power, and is that power bounded when $v$ grows? Ferrari, Rivasseau and Valette \cite{FRV} proposed a scaling of the coupling for general
+interactions, stronger than the usual one, under which this question is well posed.
+
+\textbf{What was known.} The case $R=3$ was solved by Carrozza and Tanasa \cite{CT}. For $R$ prime and the standard colouring, Ferrari, Rivasseau and Valette \cite[Theorem 4.1]{FRV} proved that the leading graphs are the mirror melons, defined below. Their proof uses that every two colours of the bubble form one
+single cycle. Such interactions are called \emph{maximally single-trace} (MST); for the standard colouring this holds exactly when $R$ is prime. For $R$ not prime they write that ``we do not know if the leading sector is made solely of the mirror melons in this case, or even if the large $N$ limit makes sense''
+\cite[Section 4.3.5]{FRV}, and they list the optimal scaling for this case among the open problems. Valette's thesis \cite{V} repeats the remark, and later texts quote the result for prime rank only \cite{B,C}. For all MST interactions, the perfect colouring of $K_{10}$ included, Klebanov, Pallegar and Popov \cite[Section 6]{KPP}
+sketched a proof that the leading graphs are the melonic ones. It uses the planarity of all two-colour graphs, so it does not apply to other colourings. The general statement was expected: Klebanov and Tarnopolsky \cite[note added]{KT} state without proof that the models with one common index for every pair of tensors are dominated by melonic graphs,
+and Gubser, Jepsen, Ji and Trundy \cite[footnote 1]{GJJT} write that all indications point that way but that they ``do not have a fully rigorous proof of this claim''.
+
+\textbf{What is new.} A proof for all colourings and all odd ranks (Theorem \ref{main}). What we claim as new are the colourings that are not MST. The first case for the standard colouring is $R=9$; for $R=7$ five of the six colourings of $K_8$ are not MST. For MST colourings the statement is not new; the proof given here is complete and
+short. The method, highest and lowest points of faces along an $st$-order of the graph, is one we have not found in the literature on tensor models. If an earlier proof exists we would like to know and will cite it.
+
+\textbf{What is not claimed.} The theorem is about the powers of $N$ in perturbation theory, term by term, with all $R$ groups of the same size $N$. It says nothing about summing the series, and it does not treat the separate limits of large $N$ and large $D$ of \cite{FRV}. It does not describe the leading graphs of interactions that are not complete,
+MST or not.
+
+\section{Setting and result}
+Let $n=R+1\ge4$ be even. A \emph{complete bubble} is the complete graph $K_n$ with a proper edge colouring by the colours $1,\dots,R$. Every vertex then has exactly one edge of each colour. \emph{No condition is put on the colouring}, and different bubbles of one graph may carry different colourings.
+The $n$ vertices of a bubble are called \emph{legs}; they are the $n$ copies of the tensor. A \emph{vacuum graph} $G$ consists of $v\ge1$ complete bubbles and a perfect matching $M$ of their $nv$ legs, the propagators, also called edges of colour $0$. It is connected unless we say otherwise.
+Propagators may join two legs of the same bubble. A \emph{face} of colour $i$ is a cycle that alternates between propagators and edges of colour $i$; its \emph{length} is its number of propagators. Let $F(G)$ be the number of faces, all colours together.
+
+In the action (4.4) of \cite{FRV} a propagator carries $N^{-(R-1)}$ and a bubble $N^{(R-1)+(R-1)(R-2)/4}$. There are $(R+1)v/2$ propagators and each face gives $N$, so a connected graph scales as
+\begin{equation}\label{pow} N^{\,F(G)-vR(R-1)/4}.\end{equation}
+
+\emph{Mirror melons.} An \emph{elementary mirror melon} has two bubbles $I,J$, and each leg $x$ of $I$ is joined to the leg $\phi(x)$ of $J$, where the bijection $\phi$ preserves the colour of every edge. If both bubbles carry the same colouring, $\phi$ is a colour-preserving automorphism, and renaming the legs of $J$
+turns the graph into the one with $\phi=\mathrm{id}$, a bubble joined to its mirror image. Cutting one propagator of an elementary mirror melon gives an elementary two-point graph. A \emph{mirror melon} is a graph obtained from an elementary mirror melon by inserting elementary two-point graphs into propagators, any number of times.
+
+\begin{theorem}\label{main}
+For every connected vacuum graph with $v$ complete bubbles
+\[F(G)\ \le\ R+\tfrac14\,vR(R-1),\]
+and equality holds if and only if $G$ is a mirror melon.
+\end{theorem}
+
+Equality needs $v$ even. If the colourings are mixed, it also needs that the bubbles can be grouped into pairs, the two bubbles of a pair being isomorphic as coloured graphs. In \cite{FRV} a \emph{generalized melon} is a graph of index zero. For MST colourings mirror melons have index zero; for the other colourings their index is strictly positive, so they are not generalized melons in that sense.
+We therefore use only the term mirror melon.
+
+\begin{corollary}\label{sc} In the model (4.4) of \cite{FRV}, with $R\ge3$ odd, prime or not, and with any proper edge colouring of $K_{R+1}$, the large $N$ expansion, all $N$ equal, is bounded term by term: every connected vacuum graph scales at most as $N^R$. The mirror melons reach $N^R$ for every even $v$, so the scaling is optimal, and they are the only leading graphs.
+\end{corollary}
+In particular this holds for $R=9$ and each of the $396$ colourings of $K_{10}$, the standard one and the perfect one included.
+
+\section{The bound in one page}\label{short}
+We first prove the bound in the main case, where the idea is visible. Shrink each bubble to a point. The propagators then form a multigraph $\Gamma$ on $v$ points, in which every point has $n=R+1$ lines. Assume in this section that $v\ge2$, that no propagator returns to its own bubble, and that $\Gamma$ stays connected when any one bubble is removed.
+
+\textbf{Order the bubbles.} Choose two bubbles $s$ (source) and $t$ (sink). Under our assumption the bubbles can be put in an order from $s$ to $t$ such that every other bubble has a neighbour before it and a neighbour after it. This is the classical $st$-order of Lempel, Even and Cederbaum \cite{LEC}. Think of the order as a height. At a bubble $u$ let $x_u$ lines go up and
+$n-x_u$ go down. Then
+\[x_s=n,\qquad x_t=0,\qquad 1\le x_u\le n-1\ \text{ for all other } u.\]
+
+\textbf{Each corner is on exactly one face.} A face runs along a propagator into a bubble, crosses it along an edge of its colour, and leaves by another propagator. So it passes a bubble through a \emph{corner}, a pair of different legs. In a complete bubble each pair of legs is joined by an edge of exactly one colour. Hence each of the $\frac12n(n-1)$ corners of a bubble is used exactly once, by
+exactly one face.
+
+\textbf{Each face has a highest and a lowest corner.} A face is a closed walk in $\Gamma$, and every step goes up or down. So somewhere it changes from up to down, at a corner with both lines down, and somewhere from down to up, at a corner with both lines up. These are two different corners.
+
+\textbf{Count.} The number of corners at $u$ with both lines up or both lines down is
+\begin{equation}\label{cnt}\binom{x_u}2+\binom{n-x_u}2=\tfrac12(n-1)(n-2)+(x_u-1)(x_u-n+1).\end{equation}
+The last product equals $n-1$ for $u=s$ and $u=t$, and it is $\le0$ for all other bubbles. Each face uses at least two of these corners, and no corner is used twice. Therefore
+\[2F\ \le\ \tfrac12v(n-1)(n-2)+2(n-1)+\sum_{u\ne s,t}(x_u-1)(x_u-n+1)\ \le\ \tfrac12vR(R-1)+2R,\]
+which is the bound of Theorem \ref{main}. \qed
+
+The proof also shows what equality means: whatever order we choose, every bubble between $s$ and $t$ must have exactly one line on one side and $n-1$ on the other. For two bubbles there is nothing in between, and the bound is reached when all faces have length two. For three or more bubbles this condition is very restrictive, and Section \ref{eq} shows that it cannot be met.
+
+What remains for the bound are propagators that return to their bubble, and bubbles whose removal disconnects the graph.
+
+\section{The bound in general}\label{gen}
+\textbf{Gluing.} Let $G',G''$ be vacuum graphs with chosen propagators $e',e''$. Cut both and join the four ends crosswise, in one of the two possible ways, to get a graph $G=G'\#G''$. In each colour exactly one face passes through $e'$ and one through $e''$, and they become one face, so
+\begin{equation}\label{glue}F(G'\#G'')=F(G')+F(G'')-R,\qquad v=v'+v''.\end{equation}
+Conversely, let $S$ be a set of bubbles, neither empty nor everything, that is joined to the other bubbles by exactly two propagators. Cut them and join the two loose ends on each side: $G=G'\#G''$. Both sides are connected, because every component of a cut side has a loose end and the two loose ends are joined. Call $G$ \emph{primitive} if there is no such $S$.
+
+\textbf{Blocks.} The multigraph $\Gamma$ has $v$ vertices, $p=nv/2$ edges and $b_1=p-v+1$ independent cycles. A loop counts twice in the degree. Since $R(b_1+1)=2R+\frac12vR(R-1)$, the bound reads
+\begin{equation}\label{b1}2F\le R\,(b_1+1).\end{equation}
+Each propagator is passed exactly $R$ times by faces, once in each colour, and as in Section \ref{short} each corner is used exactly once. Decompose $\Gamma$ into blocks. Every loop is a block by itself. The other blocks have no loops, and they are $2$-connected or consist of two vertices with one or more parallel edges. A \emph{cut vertex} is a vertex that lies in at least two blocks, loops included;
+so a single bubble with two loops is a cut vertex. For a loopless block $\beta$ and a vertex $u$ of $\beta$ let $d_u=d_{u,\beta}$ be the number of legs of $u$ whose propagators lie in $\beta$. Give the vertices of each loopless block a total order. A leg in $\beta$ is \emph{up} if its propagator leads to a larger vertex, otherwise \emph{down}. An \emph{extremum} is
+\begin{itemize}\itemsep1pt
+\item[(i)] a corner whose two legs lie in the same loopless block and are both up or both down, or
+\item[(ii)] a passage of a face along a loop, or
+\item[(iii)] a corner $\{x,y\}$ such that $xy$ is a loop.
+\end{itemize}
+
+\begin{lemma}[Two extrema]\label{two} For any choice of the orders, every face contains at least two extrema.\end{lemma}
+\begin{proof} A face is a closed walk in $\Gamma$ whose steps are joined by corners. If it stays in one loopless block, it contains two extrema (i), by the argument of Section \ref{short}. If it stays in one loop $xy$, then after the passage from $x$ to $y$ the next corner is $\{y,x\}$ and the face is closed, with one extremum (ii) and one (iii).
+
+Otherwise cut the cyclic walk into maximal runs, each inside one block. Let the runs lie in $\beta_1,\dots,\beta_m$, $m\ge2$, with $\beta_j\ne\beta_{j+1}$ cyclically, and let $u_j$ be the cut vertex where the walk passes from $\beta_j$ to $\beta_{j+1}$. Then $\beta_1u_1\beta_2u_2\cdots$ is a closed walk in the tree formed by blocks and cut vertices. The subtree that it covers has at least two leaves. No leaf is a cut
+vertex, because $\beta_j\ne\beta_{j+1}$. So at least two leaves are blocks, and a run in such a block starts and ends at the same vertex. This run contains an extremum. If the block is a loop, the run contains a passage (ii). If the block is loopless, the run is a closed walk with steps up and steps down, so inside the run there is a change of direction, at a corner whose two legs are in that block (i). The extrema of different runs are different.
+\end{proof}
+
+\textbf{Counting.} Let $\ell$ be the number of loops. There are $R\ell$ extrema (ii) and $\ell$ extrema (iii), together $n\ell$. If $u$ has $x_u$ up legs in the loopless block $\beta$, it has
+\[\binom{x_u}2+\binom{d_u-x_u}2=(x_u-1)(x_u-d_u+1)+\tfrac12(d_u-1)(d_u-2)\]
+extrema (i) in $\beta$. For any two vertices $s\ne t$ of $\beta$ there is an $st$-order of $\beta$: this is \cite{LEC} applied to $\beta$ with an additional edge $st$, and it is clear if $\beta$ has two vertices. We always use such orders. Then $x_s=d_s$, $x_t=0$, and $1\le x_u\le d_u-1$ for the other vertices, so $(x_u-1)(x_u-d_u+1)\le0$ for them.
+Let $b_1(\beta)=1+\sum_{u\in\beta}(\frac{d_u}2-1)$ be the number of independent cycles of $\beta$. Because of $(d-1)(d-2)-(n-1)(d-2)=-(n-d)(d-2)$, the number of extrema (i) in $\beta$ is $R\,b_1(\beta)+e_\beta$ with
+\begin{equation}\label{eb}
+e_\beta=d_s+d_t-n-1-\sum_{u\in\beta}\tfrac12(n-d_u)(d_u-2)+\sum_{u\ne s,t}(x_u-1)(x_u-d_u+1).
+\end{equation}
+A loop has $b_1=1$ and contributes $n=R\cdot1+1$ extrema. As $b_1$ is the sum of the $b_1$ of the blocks, Lemma \ref{two} gives
+\begin{equation}\label{key}2F\le R\,b_1+\ell+\sum_{\beta\text{ loopless}}e_\beta.\end{equation}
+
+\begin{proposition}\label{bound} $F(G)\le R+\frac14vR(R-1)$ for every connected vacuum graph. If $G$ is primitive and equality holds, then $v\ge2$ and
+\begin{itemize}\itemsep1pt
+\item[(E1)] $\Gamma$ has no loops and is one block;
+\item[(E2)] for every two vertices $s\ne t$ and every $st$-order, each $u\ne s,t$ has $x_u\in\{1,n-1\}$.
+\end{itemize}
+If $G$ is not primitive, $G=G'\#G''$, then equality holds for $G$ if and only if it holds for $G'$ and for $G''$.
+\end{proposition}
+\begin{proof} Induction on $v$. If $G$ is not primitive, both sides have fewer bubbles, and \eqref{glue} gives the bound and the last statement.
+
+Let $G$ be primitive. By \eqref{b1} and \eqref{key} we have to show $\ell+\sum_\beta e_\beta\le R=n-1$. If $v=1$, there are only loops and $\ell=n/2<n-1$; the inequality is strict.
+
+Let $v\ge2$. \emph{All $d_{u,\beta}$ are even and at least $4$.} The edges of $\beta$ at $u$ are exactly the edges from $u$ to one component $S$ of $\Gamma-u$. Their number is $n|S|$ minus twice the number of edges inside $S$, so it is even, and if it were $2$ then $G$ would not be primitive.
+
+Choose a loopless block $\beta_0$ as root of the tree of blocks. For each vertex $w$ let $\beta(w)$ be the loopless block containing $w$ that is nearest to the root. The number $\ell_w$ of loops at $w$ satisfies $2\ell_w\le n-d$ with $d=d_{w,\beta(w)}\ge4$. We count these loops together with the block $\beta(w)$, where
+\begin{equation}\label{loops}-\tfrac12(n-d)(d-2)+\ell_w\ \le\ -\tfrac12(n-d)(d-3)\ \le\ 0,\qquad\text{with equality on the right only if } d=n.\end{equation}
+\emph{Blocks $\beta\ne\beta_0$.} Let $s$ be the cut vertex of $\beta$ in the direction of the root and $t$ any other vertex of $\beta$. The loops at $s$ are counted with the block before $\beta$, which uses at least $4$ legs of $s$, so $n-d_s\ge4$. By \eqref{eb} and \eqref{loops}, $\beta$ and the loops counted with it contribute at most
+\[d_s+d_t-n-1-\tfrac12(n-d_s)(d_s-2)\ \le\ d_s-1-2(d_s-2)=3-d_s\le-1.\]
+\emph{The root.} For any $s,t$ it contributes, with its loops, at most $d_s+d_t-n-1\le n-1$, with equality only if $d_w=n$ for all its vertices $w$. Together the contributions are at most $n-1$, which proves the bound. Equality forces that there are no blocks except $\beta_0$, that all $d_w=n$, hence no loops, and that the last sum in \eqref{eb} vanishes. The left side of \eqref{key} does not depend on the orders,
+so this holds for every $s,t$ and every $st$-order.
+\end{proof}
+
+\section{The case of equality}\label{eq}
+\begin{lemma}\label{prim} A primitive graph for which equality holds is an elementary mirror melon.\end{lemma}
+\begin{proof}
+\emph{Two bubbles.} By (E1) there are no loops, so every face has length at least $2$. The lengths add up to $Rp=Rn$, and there are $R+\frac12R(R-1)=\frac12Rn$ faces. So all lengths are $2$. This says that the matching is a bijection between the two bubbles that preserves the colour of every edge. Conversely such a graph has $\frac12Rn$ faces.
+
+\emph{Three or more bubbles.} We show that this is impossible. The number of edges between a set of bubbles and its complement is even, because $n$ is even. As $G$ is primitive, it is at least $4$ if both sets are non-empty.
+
+\emph{Step 1: $\Gamma$ has no multiple edges.} Suppose that $I$ and $J$ are joined by $\mu\ge2$ edges.
+
+(A) Let $\Gamma-\{I,J\}$ be connected. Contract $I,J$ to one vertex $s'$ and drop the loops. The result has two vertices or is $2$-connected: $s'$ is not a cut vertex by assumption, and a cut vertex $w\ne s'$ would be a cut vertex of $\Gamma$, because $I$ and $J$ are adjacent. Take an $s't$-order and replace $s'$ by $I,J$. This is an $st$-order of $\Gamma$ with $s=I$: the vertex $J$ has the smaller neighbour $I$, and it
+has a larger one because $I$ is not a cut vertex. Here $x_J=n-\mu$. By (E2) and $\mu\ge2$ we get $\mu=n-1$. Then only two edges leave $\{I,J\}$, a contradiction.
+
+(B) Let $\Gamma-\{I,J\}$ have components $K_1,\dots,K_m$ with $m\ge2$. Since $\Gamma$ is $2$-connected, $K_j$ is joined to $I$ by $\alpha_j\ge1$ edges and to $J$ by $\beta_j\ge1$ edges. Fix $j$. For $k\ne j$ the graph induced on $K_k\cup\{I,J\}$ is $2$-connected, because a cut vertex of it would be one of $\Gamma$; so it has an $st$-order from $I$ to $J$. The graph obtained by contracting the complement of $K_j$ to one vertex $s'$ has two vertices or is
+$2$-connected, so it has an $s't$-order with some $t\in K_j$. Now put $I$ first, then the sets $K_k$ with $k\ne j$ one after the other in their orders, then $J$, then $K_j$. This is an $st$-order of $\Gamma$ from $I$ to $t$, with $x_J=\beta_j$. By (E2) $\beta_j\in\{1,n-1\}$, and $\beta_j\le n-\mu-1\le n-3$, so $\beta_j=1$. By symmetry $\alpha_j=1$. Then only two edges leave $K_j$, a contradiction.
+
+\emph{Step 2: there are short faces.} Let $F_k$ be the number of faces of length $k$. As $\sum_kkF_k=Rp=\frac12R(R+1)v$, equality in Theorem \ref{main} means
+\begin{equation}\label{short2}R=\sum_kF_k\Bigl(1-\frac{k(R-1)}{2(R+1)}\Bigr).\end{equation}
+There are no loops, so $F_1=0$. A face of length $2$ gives two different edges between the same two bubbles, so $F_2=0$ by Step 1. If $R\ge5$, all coefficients with $k\ge3$ are $\le0$, a contradiction. If $R=3$, the coefficient is $1-k/4$, so $F_3>0$, and $\Gamma$ contains a triangle $I,J,K$. Now $\Gamma$ is simple and every vertex has degree $4$, so $v\ge5$, and six edges leave the triangle. Each component of the rest
+receives at least $4$ of them, so the rest is connected. As in (A), contracting the triangle gives a graph with two vertices or a $2$-connected one, and we get an $st$-order of $\Gamma$ that begins with $I,J,K$. In it $x_K=2\notin\{1,3\}$, which contradicts (E2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}] The bound is Proposition \ref{bound}. By Proposition \ref{bound} and Lemma \ref{prim}, equality holds exactly for the graphs obtained from elementary mirror melons by repeated gluing $\#$. Mirror melons are the graphs obtained by repeated gluing of \emph{one elementary mirror melon at a time}. It remains to show that $G\#H$ is a mirror melon if $G$ and $H$ are. We use induction on the number of
+bubbles of $H$. If $H$ is elementary, this is the definition. Otherwise $H=H_1\#E$, where $E$ is elementary, $H_1$ is a mirror melon, and the gluing uses the propagators $e_1$ of $H_1$ and $f_1$ of $E$. Let $f$ be the propagator of $H$ that is used in $G\#H$. If $f$ is a propagator of $H_1$ other than $e_1$, then $G\#H=(G\#H_1)\#E$. If $f$ is a propagator of $E$ other than $f_1$, then $G\#H=(G\#E)\#H_1$. If $f$ is one of the two propagators
+created by gluing $H_1$ and $E$, then in $G\#H$ the propagator $e_1$ of $H_1$ is replaced by $E$ and $G$ in series, so $G\#H=(G\#H_1)\#E$ with $E$ inserted into a new propagator. In each case the induction hypothesis applies.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[Two-point function] Let all bubbles carry the same colouring, and let $\Aut$ be the group of permutations of the legs that preserve every colour. In dimension zero, with a factor $\lambda$ for each bubble, the leading two-point function solves
+\[\mathcal G=1+(R+1)\,|\Aut|\,\lambda^2\,\mathcal G^{R+1}.\]
+The factor counts the choice of a leg and of $\phi$. One has $|\Aut|=4$ for $K_4$ and $|\Aut|=1$ for $K_6$ and for the perfect and the standard colouring of $K_{10}$. For $R$ prime this is the equation given in \cite[Section 3.5.4]{V}, with $16=4\cdot4$ for $R=3$ and $R+1$ for $R>3$. The possible groups are determined in \cite{GJJT}.
+\end{remark}
+\begin{remark}[Comparison with the index]\label{index} Let $f$ be the number of cycles formed by two colours in the bubble, summed over all pairs of colours. The general scaling (3.2) of \cite{FRV} corresponds to the bound $F\le R+vX$ with $X=\frac14R(R-3)+\frac{f}{R-1}$, which follows from Euler's formula for the two-colour graphs. One has $X=\frac14R(R-1)$ for MST colourings and $X>\frac14R(R-1)$ for all others;
+for the standard colouring of $K_{10}$, $f=45$ and $X=19.125$, against $18$. So for a colouring that is not MST, Theorem \ref{main} is strictly stronger than the bound given by the index. In other words, the number of powers of $N$ taken away for each bubble is smaller in (4.4) than in (3.2), and the power of $N$ in front of the coupling is larger. This is why the scaling (4.4) was not covered by the general theory, and why two-colour planarity is of no help here.
+\end{remark}
+\begin{remark}[Where completeness is used] The bound uses only that each pair of legs is joined by an edge of exactly one colour and that $n$ is even. For a bubble that is not complete some corners lie on no face, or on more than one. Other leading graphs can then occur: for the interaction $K_{3,3}$ of rank three, which is MST, there are leading graphs with propagators that return to their bubble \cite{BDHS}.
+\end{remark}
+
+\section{Open questions}
+\begin{enumerate}\itemsep2pt
+\item Interactions that are not complete. Which graphs lead for a general MST interaction is called a difficult question in \cite[Section 3.4.2]{FRV}, and it is not answered here. By the example $K_{3,3}$ mirror melons are not always the only ones.
+\item Separate limits of large $N$ and large $D$, as in \cite{FRV}, for complete interactions that are not MST.
+\item The first graphs below the leading order. For two bubbles and the six colourings of $K_8$ the largest number of faces below the maximum $28$ is $25$, $24$ or $23$, depending on the colouring.
+\end{enumerate}
+
+\section*{Programs}
+Programs in C and Python (standard library only) accompany the paper at \url{https://github.com/arhancanli/quantavane-complete-tensor-melons}. They were written as two independent sets. An exhaustive count over all pairings confirms Theorem \ref{main}, the number of maximal graphs included, for $K_4$ with $v\le4$, for $K_6$ with $v\le3$ and for all six colourings of $K_8$ with $v\le2$. The second set repeats $K_4$ ($v\le4$) and $K_6$ ($v\le2$) and
+finds that the maximal graphs are the same set as the mirror melons generated by insertion. Random searches for several colourings of $K_8$ and $K_{10}$ with up to four bubbles never exceed the bound; these are numerical evidence only. Other tests check the steps of the proof on thousands of random graphs, among them Lemma \ref{two} face by face for arbitrary orders. The proof does not depend on the programs.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{BDHS} D.~Benedetti, N.~Delporte, S.~Harribey, R.~Sinha, Sextic tensor field theories in rank 3 and 5, JHEP 06 (2020) 065, arXiv:1912.06641.
+\bibitem{B} V.~Bonzom, Another proof of the $1/N$ expansion of the rank three tensor model with tetrahedral interaction, arXiv:1912.11104.
+\bibitem{C} S.~Carrozza, Tensor models and group field theories: combinatorics, large $N$ and renormalization, arXiv:2404.07834.
+\bibitem{CT} S.~Carrozza, A.~Tanasa, $O(N)$ random tensor models, Lett.\ Math.\ Phys.\ 106 (2016) 1531--1559, arXiv:1512.06718.
+\bibitem{FRV} F.~Ferrari, V.~Rivasseau, G.~Valette, A new large $N$ expansion for general matrix-tensor models, Commun.\ Math.\ Phys.\ 370 (2019) 403--448, arXiv:1709.07366. Numbers of sections and equations refer to arXiv version 2.
+\bibitem{GJJT} S.~S.~Gubser, C.~Jepsen, Z.~Ji, B.~Trundy, Higher melonic theories, JHEP 09 (2018) 049, arXiv:1806.04800.
+\bibitem{KPP} I.~R.~Klebanov, P.~N.~Pallegar, F.~K.~Popov, Majorana fermion quantum mechanics for higher rank tensors, Phys.\ Rev.\ D 100 (2019) 086003, arXiv:1905.06264.
+\bibitem{KT} I.~R.~Klebanov, G.~Tarnopolsky, Uncolored random tensors, melon diagrams, and the Sachdev--Ye--Kitaev models, Phys.\ Rev.\ D 95 (2017) 046004, arXiv:1611.08915.
+\bibitem{LEC} A.~Lempel, S.~Even, I.~Cederbaum, An algorithm for planarity testing of graphs, in: Theory of Graphs (International Symposium, Rome 1966), Gordon and Breach, 1967, 215--232.
+\bibitem{V} G.~Valette, New limits for large $N$ matrix and tensor models: large $D$, melons and applications, PhD thesis, Universit\'e libre de Bruxelles, 2019, arXiv:1911.11574.
+\bibitem{W} E.~Witten, An SYK-like model without disorder, J.\ Phys.\ A 52 (2019) 474002, arXiv:1610.09758.
+\end{thebibliography}
+\end{document}
